@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Kouki.Kuroishi</RootNamespace>
+    <AssemblyName>Kouki.Kuroishi</AssemblyName>
+
+    <PackageId>Kouki.Kuroishi</PackageId>
+    <Description>Модуль хранения Kouki (Kuroishi): задачи, напоминания и вопросы (CRUD, команды, MCP-инструменты, хуки дашборда).</Description>
+    <PackageTags>kouki;kuroishi;tasks;reminders;questions;module</PackageTags>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="$(KoukiRoot)\Kouki.Kagedama.Contracts\Kouki.Kagedama.Contracts.csproj" />
+    <ProjectReference Include="$(KoukiRoot)\Kouki.Mugura\Kouki.Mugura.csproj" />
+    <ProjectReference Include="$(KoukiRoot)\Kouki.Yasabi\Kouki.Yasabi.csproj" />
+    <ProjectReference Include="$(KoukiRoot)\Shimi\Shimi.csproj" />
+    <ProjectReference Include="$(KoukiRoot)\Kouki.PluginHost\Kouki.PluginHost.csproj" />
+    <ProjectReference Include="$(KoukiRoot)\Kouki.Kagedama.Transport\Kouki.Kagedama.Transport.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\module.json" Link="module.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

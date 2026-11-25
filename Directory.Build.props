@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- Путь к репозиторию Kouki: по умолчанию соседний каталог; стенд/сборка
+         из рабочего дерева переопределяет его через -p:KoukiRoot=... -->
+    <KoukiRoot Condition="'$(KoukiRoot)' == ''">$(MSBuildThisFileDirectory)../../Kouki</KoukiRoot>
+  </PropertyGroup>
+</Project>
